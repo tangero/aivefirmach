@@ -1,0 +1,164 @@
+---
+layout: default
+title: AI analýza vývojového procesu
+description: Kde váš vývojový tým ztrácí čas? AI udělá rozhovor s každým v týmu a report ukáže úzká místa od zadání po provoz. 10 000 Kč za tým.
+permalink: /analyza/
+extra_css: /assets/analyza.css
+extra_js: /assets/analyza.js
+---
+{% assign objednat = "https://www.vibecoding.cz/analyza/objednat/?utm_source=aivefirmach&utm_medium=referral&utm_campaign=ai-analyza" %}
+{% assign ukazka = "https://www.vibecoding.cz/analyza/ukazka-reportu/?utm_source=aivefirmach&utm_medium=referral&utm_campaign=ai-analyza" %}
+{% assign podminky = "https://www.vibecoding.cz/analyza/podminky/" %}
+<div class="an">
+
+<section class="an-band an-hero">
+  <div class="an-wrap an-hero-grid">
+    <div class="an-hero-copy">
+      <p class="an-kicker">AI analýza vývojového procesu</p>
+      <h1>Kde váš vývojový tým ztrácí čas</h1>
+      <p class="an-lede">AI udělá rozhovor s&nbsp;každým v&nbsp;týmu. Zhruba za dva týdny dostanete mapu procesu od zadání po provoz, místa, kde se čeká, a&nbsp;rozdíly mezi tím, jak to vidíte vy a&nbsp;jak tým.</p>
+      <p class="an-cta">
+        <a class="btn-primary" href="{{ objednat }}">Objednat analýzu &rarr;</a>
+        <a class="btn-secondary" href="{{ ukazka }}">Prohlédnout ukázkový report</a>
+      </p>
+      <p class="an-facts">10&nbsp;000&nbsp;Kč za tým &middot; do 15 lidí &middot; report do 10 pracovních dnů</p>
+    </div>
+
+    <figure class="an-demo" aria-label="Ukázka průběhu analýzy na vymyšlené firmě">
+      <div class="an-demo-head">
+        <span>Ukázková s.r.o. &middot; tým Objednávky a platby</span>
+        <span class="an-phase"><span class="an-dot" id="an-dot"></span><span id="an-phase">rozhovor vedoucího</span></span>
+      </div>
+      <div class="an-demo-body">
+        <div class="an-people">
+          <p class="an-demo-label" id="an-count">rozhovory 0 z 7 + vedoucí</p>
+          <ul id="an-people"></ul>
+        </div>
+        <div class="an-demo-right">
+          <blockquote class="an-quote">
+            <p class="an-demo-label">zaznělo v rozhovoru &middot; <span id="an-qrole">vedoucí</span></p>
+            <p id="an-quote">„Review by mělo být do druhého dne. Platební kód schvaluju já, protože tam jde o&nbsp;peníze.“</p>
+          </blockquote>
+          <div class="an-bars">
+            <p class="an-demo-label">zjištění, zmínky z 6</p>
+            <div id="an-bars"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="an-demo-foot"><span id="an-foot">vedoucí popisuje, jak má proces fungovat</span><span>vymyšlená firma, skutečná struktura reportu</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="an-band an-white">
+  <div class="an-wrap an-split">
+    <div class="an-split-text">
+      <h2>Vy říkáte jeden den. Tým říká tři.</h2>
+      <p>Vedoucí popíše, jak má proces fungovat. Tým popíše, jak funguje. Report staví obě verze vedle sebe a&nbsp;u&nbsp;každého rozdílu uvádí, kolik lidí ho zmínilo.</p>
+      <p class="an-note">Ukázka na vymyšlené firmě, tým 8 lidí.</p>
+    </div>
+    <div class="an-split-data">
+      <div class="an-stats">
+        <div class="an-stat"><p class="an-big">24&nbsp;h</p><p>délka review podle vedoucího</p></div>
+        <div class="an-stat an-stat--hot"><p class="an-big">1 až 3&nbsp;dny</p><p>podle týmu, zmínilo 5 z 6</p></div>
+      </div>
+      <div class="an-scroll">
+        <table class="an-table">
+          <thead><tr><th>téma</th><th>vedoucí</th><th>tým</th><th>zmínky</th></tr></thead>
+          <tbody>
+            <tr><td>Délka review</td><td>Do 24 hodin.</td><td>1 až 3 dny, u plateb déle.</td><td>5 z 6</td></tr>
+            <tr><td>Akceptační kritéria</td><td>U každého úkolu.</td><td>Jen u větších úkolů.</td><td>4 z 6</td></tr>
+            <tr><td>AI při vývoji</td><td>Copilot používají všichni.</td><td>Polovina občas, pravidla nejasná.</td><td>3 z 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="an-band an-soft" id="mapa">
+  <div class="an-wrap">
+    <div class="an-head-row">
+      <div>
+        <h2>Najděte svou roli v mapě</h2>
+        <p>Řádky jsou role, sloupce kroky od zadání po provoz. Tmavší pole jsou úzká místa. Klikněte na pole a uvidíte, co v rozhovorech zaznělo.</p>
+      </div>
+      <a class="an-btn-line" href="{{ ukazka }}">Celý ukázkový report &rarr;</a>
+    </div>
+    <div class="an-map-row">
+      <div class="an-scroll an-map-scroll"><div class="an-map" id="an-map" role="group" aria-label="Mapa procesu ukázkového týmu"></div></div>
+      <div class="an-detail" aria-live="polite">
+        <p class="an-demo-label" id="an-sel-meta">Backend (3) &middot; Review</p>
+        <p class="an-sel-title" id="an-sel-title">Review čeká 1 až 3 dny</p>
+        <p class="an-sel-quote" id="an-sel-quote">„Než mi někdo schválí PR, mám rozdělané další dvě věci a&nbsp;po review už nevím, proč jsem to psal takhle.“</p>
+        <p class="an-note" id="an-sel-ev">5 z 6 respondentů &middot; úzké místo 1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="an-band an-white">
+  <div class="an-wrap">
+    <h2>Od objednávky k&nbsp;reportu zhruba za dva týdny</h2>
+    <ol class="an-steps">
+      <li><p class="an-when">den 1</p><h3>Objednávka</h3><p>Vyplníte firmu a&nbsp;kontakt. Zaplatíte kartou, nebo převodem na fakturu.</p><pre class="an-art">Faktura s QR platbou
+10 000 Kč
+portál se odemkne po připsání</pre></li>
+      <li><p class="an-when">den 1 až 3</p><h3>Rozhovor vedoucího</h3><p>Asi 30 minut v&nbsp;chatu. Popíšete, jak má proces fungovat, a&nbsp;zadáte lidi z&nbsp;týmu.</p><pre class="an-art">„Jak dlouho má podle vás
+trvat review? Kdo schvaluje?“</pre></li>
+      <li><p class="an-when">den 3 až 10</p><h3>Rozhovory týmu</h3><p>Každý dostane osobní odkaz, obvykle 10 až 20 minut. Jde psát i&nbsp;diktovat, připomínky posíláme sami.</p><pre class="an-art">dokončeno 6 z 7
+připomínka po 2 dnech
+vedoucí vidí jen počty</pre></li>
+      <li><p class="an-when">do 10 prac. dnů</p><h3>Report</h3><p>Mapa, rozdíly, úzká místa s&nbsp;citacemi a&nbsp;návrhy. Před odesláním ho čte a&nbsp;kontroluje člověk.</p><pre class="an-art">5 až 8 stran
+3 úzká místa · 7 návrhů
+citace bez jmen</pre></li>
+    </ol>
+  </div>
+</section>
+
+<section class="an-band an-soft">
+  <div class="an-wrap">
+    <h2>Lidé mluví otevřeně, jen když vědí, kdo co uvidí</h2>
+    <div class="an-grid2">
+      <div><h3>Vedoucí nevidí jednotlivé odpovědi</h3><p>Dostane jen počty dokončených rozhovorů a&nbsp;report za kroky a&nbsp;role, bez jmen. Přepisy čte jen náš analytik.</p></div>
+      <div><h3>Role jednoho člověka je poznat</h3><p>Když roli má v&nbsp;týmu jediný člověk, zjištění o&nbsp;ní je mu přiřaditelné. Pozvánka to říká předem. U&nbsp;problému, který popíše, si člověk může říct, že ho report uvede jen obecně. Report popisuje proces, nehodnotí lidi.</p></div>
+      <div><h3>Kde se data zpracují</h3><p>Rozhovor vede model Claude od společnosti Anthropic. Zpracování probíhá i&nbsp;mimo EU, data jsou uložena v&nbsp;USA a&nbsp;na rozhovorech se modely netrénují.</p></div>
+      <div><h3>Kdy přepisy mažeme</h3><p>Po dodání reportu, nejpozději do 12 měsíců. Zpracování upravuje zpracovatelská doložka, kterou odsouhlasíte při objednávce.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="an-band an-white" id="cena">
+  <div class="an-wrap">
+    <h2>10&nbsp;000&nbsp;Kč za jeden tým</h2>
+    <p>Cena je konečná, včetně DPH 21&nbsp;%.</p>
+    <div class="an-grid2 an-inc">
+      <div class="an-card"><h3>V ceně</h3><ul><li>rozhovor vedoucího a&nbsp;rozhovory týmu do 15 lidí</li><li>pozvánky a&nbsp;připomínky e-mailem</li><li>report s&nbsp;mapou procesu, úzkými místy a&nbsp;návrhy</li><li>kontrola reportu analytikem, doptání vedoucího telefonem nebo e-mailem</li></ul></div>
+      <div class="an-card an-card--no"><h3>V ceně není</h3><ul><li>workshop nebo konzultace s&nbsp;týmem (<a href="/ai-development-workshop/">workshop pro vývojové týmy</a> lze objednat zvlášť)</li><li>zavedení navržených změn</li><li>přístup do vašeho gitu, CI nebo tiketů</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="an-band an-soft">
+  <div class="an-wrap an-faq">
+    <h2>Než objednáte</h2>
+    <details><summary>Pro jaký tým se analýza hodí?</summary><p>Pro jeden vývojový tým do 15 lidí: vývojáře, testery, product ownera, DevOps. Víc týmů znamená víc analýz, každý tým má jiný proces.</p></details>
+    <details><summary>Kolik času to tým stojí?</summary><p>Vedoucí asi 30 minut, každý člen týmu obvykle 10 až 20 minut podle toho, co je potřeba rozebrat. Rozhovor jde přerušit a&nbsp;dokončit později stejným odkazem.</p></details>
+    <details><summary>Co když část týmu rozhovor nedokončí?</summary><p>Každé 2 dny posíláme připomínku. Když rozhovory chybí, sběr prodloužíme o&nbsp;3 dny a&nbsp;pak vám pošleme jména těch, kdo nedokončili, abyste je mohli oslovit sami.</p></details>
+    <details><summary>Nahradí analýza workshop?</summary><p>Ne. Report ukáže, kde začít. Workshop nebo konzultace s&nbsp;týmem v&nbsp;ceně nejsou, můžete si je objednat zvlášť.</p></details>
+    <details><summary>Můžeme objednávku zrušit?</summary><p>Ano, dokud neodejdou pozvánky týmu. Peníze vrátíme. Když do 60 dnů od zaplacení nezadáte tým, objednávka propadá.</p></details>
+    <details><summary>Proč rozhovor s&nbsp;AI a&nbsp;ne s&nbsp;člověkem?</summary><p>Rozhovor si každý udělá, kdy se mu to hodí, a&nbsp;otázky se drží stejné kostry. Lidé navíc AI říkají věci, které by konzultantovi před kolegy neřekli. Výsledek čte a&nbsp;kontroluje člověk.</p></details>
+    <details><summary>Proč objednávka a&nbsp;rozhovory běží na vibecoding.cz?</summary><p>Službu technicky provozuje Vibecoding.cz, náš web pro vývojáře. Tam proběhne objednávka, platba, portál vedoucího i&nbsp;rozhovory týmu. Dodavatelem je Patrick Zandl.</p></details>
+  </div>
+</section>
+
+<section class="an-band an-hero an-end">
+  <div class="an-wrap">
+    <h2>Chcete takový report pro svůj tým?</h2>
+    <p class="an-lede">Objednávka zabere pár minut. Po zaplacení dostane vedoucí týmu odkaz do portálu, kde analýzu spustí.</p>
+    <p class="an-cta"><a class="btn-primary" href="{{ objednat }}">Objednat za 10&nbsp;000&nbsp;Kč &rarr;</a></p>
+    <p class="an-facts">Objednávka a&nbsp;rozhovory běží na vibecoding.cz &middot; <a href="{{ podminky }}">zvláštní podmínky služby</a></p>
+  </div>
+</section>
+
+</div>

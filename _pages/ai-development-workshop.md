@@ -56,6 +56,8 @@ Praktický workshop pro CTO a seniorní vývojáře, kteří chtějí zapojit AI
 - Forma: interaktivní debata s menší skupinou do 10 lidí
 - Styl: práce nad konkrétními problémy, postupy a rozvojovými tématy vašeho týmu
 
+Nevíte, kde v týmu začít? Před workshopem může proběhnout [AI analýza vývojového procesu](/analyza/): AI udělá rozhovor s každým v týmu a report ukáže, kde se čeká a co se vrací.
+
 ## Kdo to vede
 
 Patrick Zandl se AI-asistovaným vývojem zabývá od prvopočátku této technologie. V CZ.NIC vedl vývoj bezpečnostních řešení Turris, v Prusa Research koordinoval vývoj. Vzdělávací projekty a komunitu pro vývojáře vede na [Vibecoding.cz](https://vibecoding.cz).
