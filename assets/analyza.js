@@ -65,20 +65,40 @@
     $('an-dot').className = 'an-dot ' + (s >= 8 ? 'is-done' : 'is-live');
   }
 
-  var step = 0, timer = null;
+  // Ukázka proběhne jednou a zůstane na konečném stavu. Tlačítko ji pozastaví,
+  // nechá pokračovat nebo přehraje znovu. Při omezeném pohybu je rovnou konečný stav.
+  var step = 0, timer = null, paused = false;
+  var btn = $('an-play');
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function label() {
+    var t = step >= 8 ? 'Přehrát znovu' : paused ? 'Pokračovat' : 'Pozastavit';
+    btn.textContent = t;
+    btn.setAttribute('aria-label', t + ' ukázku');
+  }
+  function stop() { clearInterval(timer); timer = null; }
   function sync() {
-    clearInterval(timer);
-    if (mq && mq.matches) { render(8); return; }
-    render(Math.min(step, 8));
+    stop();
+    var still = !!(mq && mq.matches);
+    btn.hidden = still;
+    if (still) { step = 8; render(8); return; }
+    render(step);
+    label();
+    if (paused || step >= 8 || document.hidden) return;
     timer = setInterval(function () {
-      step = step >= 10 ? 0 : step + 1; // dva takty pauza na konečném stavu
-      render(Math.min(step, 8));
+      step += 1;
+      render(step);
+      if (step >= 8) stop();
+      label();
     }, 1500);
   }
+  btn.addEventListener('click', function () {
+    if (step >= 8) { step = 0; paused = false; }
+    else paused = !paused;
+    sync();
+  });
   if (mq && mq.addEventListener) mq.addEventListener('change', sync);
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) clearInterval(timer); else sync();
+    if (document.hidden) stop(); else sync();
   });
   sync();
 
