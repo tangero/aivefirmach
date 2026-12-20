@@ -11,7 +11,7 @@ body:has(.an) { overflow-x: clip; }
 .an h3 { font-size: 20px; margin: 0 0 6px; line-height: 1.25; }
 .an p { margin: 0 0 12px; }
 .an-band { width: 100vw; margin-left: calc(50% - 50vw); padding: clamp(44px, 6vw, 80px) 0; }
-.an-band:first-child { margin-top: -1px; }
+.an-band:first-child { margin-top: -24px; } /* přiléhá k hlavičce, .wrapper-main má nahoře 24 px */
 .an-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 .an-white { background: #fff; }
 .an-soft { background: var(--surface); }
@@ -22,13 +22,19 @@ body:has(.an) { overflow-x: clip; }
 .an-hero h1, .an-hero h2 { color: #fff; }
 .an-hero-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .an-hero-copy { flex: 1 1 360px; }
-.an-hero h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.04; margin: 0 0 20px; border: 0; padding: 0; letter-spacing: -0.025em; }
+.an-hero h1, .an-hero .an-hero-title { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.04; margin: 0 0 20px; border: 0; padding: 0; letter-spacing: -0.025em; }
 .an-kicker { color: #f59ac2; font-weight: 600; font-size: 16px; }
 .an-lede { font-size: clamp(18px, 2.2vw, 20px); line-height: 1.55; color: rgba(255,255,255,.78); max-width: 34rem; }
 .an-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px !important; }
 .an-cta a { min-height: 46px; display: inline-flex; align-items: center; }
 .an-facts { font-size: 15px; color: rgba(255,255,255,.7); }
 .an-facts a { color: #fff; text-decoration: underline; }
+
+/* varianta na titulní stránce: od navy úvodu workshopu pod ní ji odděluje linka */
+.an-hero--home { border-bottom: 1px solid rgba(255,255,255,.12); }
+.an-hero--home .an-kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(245,154,194,.5); }
+.an-hero--home .an-kicker a:hover { border-bottom-color: currentColor; }
+.an-new { display: inline-block; margin-right: 10px; padding: 1px 7px; border: 1px solid currentColor; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
 
 /* živá ukázka */
 .an-demo { flex: 1 1 520px; margin: 0; background: #24344a; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
