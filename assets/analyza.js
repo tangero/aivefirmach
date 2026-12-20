@@ -102,7 +102,8 @@
   });
   sync();
 
-  // --- Mapa procesu ---
+  // --- Mapa procesu --- (jen na /analyza/, titulní stránka má jen úvod)
+  if (!$('an-map')) return;
   var STEPS = ['Zadání', 'Upřesnění', 'Plán', 'Vývoj', 'Review', 'Test', 'Nasazení', 'Provoz', 'Znalosti'];
   var MAP = [
     ['Product owner', ['zapisuje do Jiry', 'kritéria jen u větších', 'mění priority ve sprintu', '', '', 'přebírá hotové', '', 'třídí hlášení', 'dokumentaci ne']],

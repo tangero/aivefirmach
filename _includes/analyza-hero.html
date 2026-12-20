@@ -1,0 +1,47 @@
+{% comment %}
+  Úvod AI analýzy se živou ukázkou. Používá ho /analyza/ (h1) i titulní stránka (h2).
+  Parametry: heading (h1|h2), kicker, variant (třída an-hero--…), order_href,
+  secondary_href, secondary_text. Bez nich platí hodnoty pro /analyza/.
+  Vyžaduje /assets/analyza.css a /assets/analyza.js (extra_css / extra_js ve front matter)
+  a obalový <div class="an">.
+{% endcomment %}
+{% assign objednat = "https://www.vibecoding.cz/analyza/objednat/?utm_source=aivefirmach&utm_medium=referral&utm_campaign=ai-analyza" %}
+{% assign ukazka = "https://www.vibecoding.cz/analyza/ukazka-reportu/?utm_source=aivefirmach&utm_medium=referral&utm_campaign=ai-analyza" %}
+<section class="an-band an-hero{% if include.variant %} an-hero--{{ include.variant }}{% endif %}">
+  <div class="an-wrap an-hero-grid">
+    <div class="an-hero-copy">
+      <p class="an-kicker">{{ include.kicker | default: "AI analýza vývojového procesu" }}</p>
+      {% assign an_h = include.heading | default: "h1" %}<{{ an_h }} class="an-hero-title">Kde váš vývojový tým ztrácí čas</{{ an_h }}>
+      <p class="an-lede">AI udělá rozhovor s&nbsp;každým v&nbsp;týmu. Zhruba za dva týdny dostanete mapu procesu od zadání po provoz, místa, kde se čeká, a&nbsp;rozdíly mezi tím, jak to vidíte vy a&nbsp;jak tým.</p>
+      <p class="an-cta">
+        <a class="btn-primary" href="{{ include.order_href | default: objednat }}">Objednat analýzu &rarr;</a>
+        <a class="btn-secondary" href="{{ include.secondary_href | default: ukazka }}">{{ include.secondary_text | default: "Prohlédnout ukázkový report" }}</a>
+      </p>
+      <p class="an-facts">10&nbsp;000&nbsp;Kč za tým &middot; do 15 lidí &middot; report do 10 pracovních dnů</p>
+    </div>
+
+    <figure class="an-demo" aria-label="Ukázka průběhu analýzy na vymyšlené firmě">
+      <div class="an-demo-head">
+        <span>Ukázková s.r.o. &middot; tým Objednávky a platby</span>
+        <span class="an-phase"><span class="an-dot" id="an-dot"></span><span id="an-phase">rozhovor vedoucího</span><button type="button" class="an-play" id="an-play" hidden>Pozastavit</button></span>
+      </div>
+      <div class="an-demo-body">
+        <div class="an-people">
+          <p class="an-demo-label" id="an-count">rozhovory 0 z 7 + vedoucí</p>
+          <ul id="an-people"></ul>
+        </div>
+        <div class="an-demo-right">
+          <blockquote class="an-quote">
+            <p class="an-demo-label">zaznělo v rozhovoru &middot; <span id="an-qrole">vedoucí</span></p>
+            <p id="an-quote">„Review by mělo být do druhého dne. Platební kód schvaluju já, protože tam jde o&nbsp;peníze.“</p>
+          </blockquote>
+          <div class="an-bars">
+            <p class="an-demo-label">zjištění, zmínky z 6</p>
+            <div id="an-bars"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="an-demo-foot"><span id="an-foot">vedoucí popisuje, jak má proces fungovat</span><span>vymyšlená firma, skutečná struktura reportu</span></figcaption>
+    </figure>
+  </div>
+</section>
